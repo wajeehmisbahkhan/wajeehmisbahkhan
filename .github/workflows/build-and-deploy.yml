@@ -1,33 +1,23 @@
-name: Build And Deploy
+name: Deploy
 
 on:
   push:
     branches:
       - master
+  workflow_dispatch:
 
 jobs:
-  build-and-deploy:
+  deploy:
     runs-on: ubuntu-latest
     steps:
       - name: Get latest commit
-        uses: actions/checkout@v2.0.0
-      - name: Install Node
-        uses: actions/setup-node@v2
-      - name: Install Dependencies
-        run: npm install
-      - name: Create environment file
-        run: node generate-environment-file.js
-        env:
-          CI: true
-          ENVIRONMENT_CONTENT: ${{ secrets.ENVIRONMENT_CONTENT }}
-          ENVIRONMENT_PROD_CONTENT: ${{ secrets.ENVIRONMENT_PROD_CONTENT }}
-      - name: Build Using npm
-        run: node_modules/.bin/ng build --prod
+        uses: actions/checkout@v4
       - name: Deploy to Netlify
-        uses: nwtgck/actions-netlify@v1.0
+        uses: nwtgck/actions-netlify@v3.0
         with:
-          publish-dir: './www'
+          publish-dir: './public'
           production-branch: master
+          production-deploy: true
           deploy-message: 'Deploy from GitHub Actions'
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
