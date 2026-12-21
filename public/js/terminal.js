@@ -17,7 +17,7 @@
   const CMDS = {
     help: () => {
       line('<span class="o">Commands</span>');
-      [['whoami', 'the short version'], ['work', 'AgriERP for Vann Brothers'], ['stack', 'how my team ships'], ['experience', 'where I have done it'], ['products', 'razacar, SymposAI, DivAuctions'], ['play', 'harvest the backlog'], ['call', 'book a call'], ['linkedin', 'open LinkedIn'], ['clear', 'clear the screen'], ['exit', 'close']].forEach(([c, d]) => line(`  <span class="c">${c.padEnd(11)}</span><span class="m">${d}</span>`));
+      [['whoami', 'the short version'], ['work', 'AgriERP for Vann Brothers'], ['stack', 'how my team ships'], ['experience', 'where I have done it'], ['products', 'razacar, SymposAI, DivAuctions'], ['play', 'harvest the backlog'], ['call', 'book a call'], ['email', 'send me an email'], ['linkedin', 'open LinkedIn'], ['clear', 'clear the screen'], ['exit', 'close']].forEach(([c, d]) => line(`  <span class="c">${c.padEnd(11)}</span><span class="m">${d}</span>`));
     },
     whoami: () => {
       line('Wajeeh Misbah Khan. Engineering lead in Karachi, Pakistan.');
@@ -34,6 +34,7 @@
     symposai: () => { window.open('https://symposai.com/', '_blank', 'noopener'); line('Opening symposai.com', 'm'); },
     play: () => { dlg.close(); window.WMK && window.WMK.playHarvest && window.WMK.playHarvest(); },
     call: () => { window.open(CAL, '_blank', 'noopener'); line('Opening the booking page. Talk soon.', 'c'); },
+    email: () => { location.href = 'mailto:wajeehmisbahkhan@gmail.com'; line('Opening your mail app: <a href="mailto:wajeehmisbahkhan@gmail.com">wajeehmisbahkhan@gmail.com</a>', 'm'); },
     linkedin: () => { window.open('https://www.linkedin.com/in/wajeehmisbahkhan/', '_blank', 'noopener'); line('Opening LinkedIn', 'm'); },
     github: () => { window.open('https://github.com/wajeehmisbahkhan', '_blank', 'noopener'); line('Opening GitHub', 'm'); },
     ls: () => line('work/  experience/  products/  harvest.exe  book-a-call.lnk'),

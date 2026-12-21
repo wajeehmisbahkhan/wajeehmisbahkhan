@@ -4,7 +4,7 @@
 
 Engineering lead in Karachi, Pakistan, with real depth in product and platform thinking and in data-heavy systems: master data, ERP integrations and healthcare product data.
 
-[wajeehmisbahkhan.com](https://wajeehmisbahkhan.com) · [Book a call](https://calendar.app.google/vGkWmHKibQThERD59) · [LinkedIn](https://www.linkedin.com/in/wajeehmisbahkhan/) · [Upwork](https://upwork.com/freelancers/~01607bfc54f372b2a3)
+[wajeehmisbahkhan.com](https://wajeehmisbahkhan.com) · [Book a call](https://calendar.app.google/vGkWmHKibQThERD59) · [Email](mailto:wajeehmisbahkhan@gmail.com) · [LinkedIn](https://www.linkedin.com/in/wajeehmisbahkhan/) · [Upwork](https://upwork.com/freelancers/~01607bfc54f372b2a3)
 
 ## Now
 
