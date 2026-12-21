@@ -6,7 +6,7 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)');
   const FINE = matchMedia('(hover: hover) and (pointer: fine)');
   const reduced = () => RM.matches;
-  const buzz = (p) => { try { if (!reduced() && navigator.vibrate) navigator.vibrate(p); } catch (_) {} };
+  const buzz = (p) => { try { if (!reduced() && navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(p); } catch (_) {} };
   window.WMK = { buzz, reduced };
 
   /* ---------- split headlines into words ---------- */
@@ -271,15 +271,35 @@
     update();
   });
 
-  /* ---------- video facade ---------- */
+  /* ---------- video facade ----------
+     Privacy extensions and ad blockers often block linkedin.com frames;
+     Chrome then collapses the frame to nothing. If the player has no size
+     shortly after loading, put the cover back as a link to LinkedIn. */
   const facade = $('.video-facade');
+  const POST = 'https://www.linkedin.com/posts/how-vann-brothers-unified-farm-operations-ugcPost-7530634180083290112-Fuqx/';
   if (facade) facade.addEventListener('click', () => {
     const f = document.createElement('iframe');
     f.src = 'https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7530634180083290112';
     f.title = 'Video: How Vann Brothers unified farm operations with AgriERP';
-    f.allowFullscreen = true; f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
+    f.setAttribute('allow', 'autoplay; fullscreen; picture-in-picture');
     facade.replaceWith(f);
-    f.focus();
+    let settled = false;
+    const check = () => {
+      if (settled || !f.isConnected) return;
+      if (f.offsetHeight > 0) { settled = true; return; }
+      settled = true;
+      const a = document.createElement('a');
+      a.className = 'video-facade blocked';
+      a.href = POST; a.target = '_blank'; a.rel = 'noopener';
+      a.innerHTML = '<span class="v-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'
+        + '<span class="v-title">Watch it on LinkedIn</span>'
+        + '<span class="v-who">Your browser blocked LinkedIn\'s player here, usually because of an ad or privacy blocker. The video opens on LinkedIn in a new tab.</span>'
+        + '<span class="v-note">Opens linkedin.com</span>';
+      f.replaceWith(a);
+      a.focus();
+    };
+    setTimeout(check, 1200);
+    setTimeout(check, 3500);
   });
 
   /* ---------- share ---------- */
