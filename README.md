@@ -32,7 +32,7 @@ Engineering lead in Karachi, Pakistan, with real depth in product and platform t
 
 - **razacar**: organization-based carpooling for Karachi. Google Solution Challenge 2021 top 50, incubated at NIC Pakistan. [razacar.com](https://razacar.com/)
 - **SymposAI**: an AI deliberation engine where several models propose, challenge and defend ideas before deciding. [symposai.com](https://symposai.com/)
-- **DivAuctions**: SaaS auctions with real-time bidding, timed auctions, role-based access and CRM integration.
+- **DivAuctions**: SaaS auctions with real-time bidding, timed auctions, role-based access and CRM integration. [divauctions.divdash.com](https://divauctions.divdash.com/)
 
 ---
 

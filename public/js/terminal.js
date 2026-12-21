@@ -35,6 +35,7 @@
     play: () => { dlg.close(); window.WMK && window.WMK.playHarvest && window.WMK.playHarvest(); },
     call: () => { window.open(CAL, '_blank', 'noopener'); line('Opening the booking page. Talk soon.', 'c'); },
     email: () => { location.href = 'mailto:wajeehmisbahkhan@gmail.com'; line('Opening your mail app: <a href="mailto:wajeehmisbahkhan@gmail.com">wajeehmisbahkhan@gmail.com</a>', 'm'); },
+    divauctions: () => { window.open('https://divauctions.divdash.com/', '_blank', 'noopener'); line('Opening divauctions.divdash.com', 'm'); },
     linkedin: () => { window.open('https://www.linkedin.com/in/wajeehmisbahkhan/', '_blank', 'noopener'); line('Opening LinkedIn', 'm'); },
     github: () => { window.open('https://github.com/wajeehmisbahkhan', '_blank', 'noopener'); line('Opening GitHub', 'm'); },
     ls: () => line('work/  experience/  products/  harvest.exe  book-a-call.lnk'),
